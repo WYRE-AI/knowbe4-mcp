@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Bump vite to 8.4.3 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
+
 ### Added
 
 - **Interactive user card via MCP Apps (SEP-1865).** `knowbe4_users_get` results now render as an interactive card in MCP Apps hosts (Claude Desktop/web, and other hosts advertising the `io.modelcontextprotocol/ui` extension), instead of a wall of JSON. The card shows the user's name, email, status, job title, department, manager, location, and group count, plus their current risk score and phish-prone percentage with a best-effort risk-score trend fetched from `/api/v1/users/{id}/risk_score_history`. The card is read-only — KnowBe4 is a reporting surface here, so there is no write round-trip. Non-App hosts are unaffected: the tool's JSON payload is unchanged apart from a new `_card` field.
